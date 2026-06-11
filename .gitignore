@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# PyInstaller
+build/
+dist/
+*.manifest
+
+# Inno Setup output
+Output/
+
+# WoodPDF temp
+*.woodpdf.tmp
