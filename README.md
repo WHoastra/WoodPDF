@@ -16,10 +16,25 @@ run.bat                          # or: .venv\Scripts\python -m woodpdf.main
 
 ## Build the .exe
 
+Two flavors:
+
 ```powershell
+# 1) Single-folder build — fastest startup. The exe ONLY works together
+#    with the rest of the dist\WoodPDF folder (its _internal\ runtime);
+#    distribute the whole folder (zip it), never the exe alone.
 .venv\Scripts\pyinstaller WoodPDF.spec
-# output: dist\WoodPDF\WoodPDF.exe  (single-folder build, fast startup)
+# output: dist\WoodPDF\WoodPDF.exe
+
+# 2) Portable single-file build — one self-contained exe you can copy
+#    anywhere (USB stick, another PC). Starts a few seconds slower
+#    because it self-extracts to %TEMP% on launch.
+.venv\Scripts\pyinstaller --distpath dist-onefile WoodPDF-onefile.spec
+# output: dist-onefile\WoodPDF.exe
 ```
+
+> Copying just the exe out of the **folder** build produces
+> *"Failed to load Python DLL …\_internal\python310.dll"* on other
+> machines — use the single-file build for copy-around portability.
 
 Then build the installer with [Inno Setup 6](https://jrsoftware.org/isinfo.php):
 
